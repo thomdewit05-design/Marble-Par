@@ -8,6 +8,10 @@ final class GameViewModel: ObservableObject {
     /// The status as shown on screen. It follows the session once the
     /// animation of the last swipe has finished.
     @Published private(set) var status: GameSession.Status = .playing
+    /// The stars earned, once the level is won.
+    @Published private(set) var stars: Int?
+    /// The swipe the hand shows on level 1, until the player's first swipe.
+    @Published private(set) var demoSwipe: Direction?
 
     let scene = TrayScene(size: CGSize(width: 390, height: 600))
     private var session: GameSession
@@ -22,6 +26,9 @@ final class GameViewModel: ObservableObject {
             self?.sync()
         }
         scene.show(level: session.level, state: session.state)
+        if startLevel == 1 {
+            demoSwipe = session.hint()
+        }
     }
 
     var par: Int {
@@ -57,6 +64,9 @@ final class GameViewModel: ObservableObject {
     private func swipe(_ direction: Direction) -> MoveResult? {
         let result = session.swipe(direction)
         swipes = session.swipes
+        if result != nil {
+            demoSwipe = nil
+        }
         return result
     }
 
@@ -66,8 +76,13 @@ final class GameViewModel: ObservableObject {
     }
 
     private func sync() {
+        let justWon = session.status == .won && status != .won
         swipes = session.swipes
+        stars = session.stars
         status = session.status
+        if justWon {
+            scene.celebrate(hop: session.stars == 3)
+        }
     }
 
     /// The tests prove that every supported level number can be generated.

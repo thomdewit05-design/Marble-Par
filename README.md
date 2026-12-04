@@ -4,14 +4,16 @@ Working title. A tilt-the-tray marble puzzle for iPhone, built in eight phases.
 
 ## Status
 
-Phases 1 and 2 of 8 are done: the model and solver, and a playable tray with
-flat colours.
+Phases 1 to 3 of 8 are done: the model and solver, a playable tray, and the
+feel of wood and glass with sound and haptics.
 
 - `MarblePar.xcodeproj` – the iPhone app (Xcode 16 or newer, iOS 17).
 - `MarblePar/Model` – board, rules, solver, level generator. Pure Swift.
 - `MarblePar/Scene` – the SpriteKit scene: drawing, animation, swipes.
 - `MarblePar/UI` – the SwiftUI screens.
-- `MarblePar/Resources` – String Catalog and assets.
+- `MarblePar/Services` – sound and haptics.
+- `MarblePar/Resources` – String Catalog, assets and sounds.
+- `Tools/make_sounds.py` – generates the placeholder sound effects.
 - `Tests/MarbleParModelTests` – tests for the model.
 
 ## Running the app

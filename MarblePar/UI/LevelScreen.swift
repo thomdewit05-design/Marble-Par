@@ -9,7 +9,15 @@ struct LevelScreen: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            SpriteView(scene: game.scene)
+            SpriteView(scene: game.scene, preferredFramesPerSecond: 60)
+                .overlay {
+                    if let direction = game.demoSwipe {
+                        SwipeDemo(direction: direction)
+                    }
+                }
+            StarsRow(stars: game.stars)
+                .frame(height: 56)
+                .padding(.bottom, 12)
             controls
         }
         .foregroundStyle(Palette.ink.color)
