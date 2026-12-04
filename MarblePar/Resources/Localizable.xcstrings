@@ -1,0 +1,18 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Next level" : {
+      "comment" : "Accessibility label of the button that goes to the next level.",
+      "extractionState" : "manual"
+    },
+    "Restart" : {
+      "comment" : "Accessibility label of the button that starts the level again.",
+      "extractionState" : "manual"
+    },
+    "Undo" : {
+      "comment" : "Accessibility label of the button that takes one swipe back after a mistake.",
+      "extractionState" : "manual"
+    }
+  },
+  "version" : "1.0"
+}
